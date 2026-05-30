@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>U.E.N. "Simón Bolívar" - Portal Web Oficial</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome para íconos espectaculares -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts (Inter) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        institucional: {
+                            50: '#f0f4f8',
+                            100: '#dbeafe',
+                            600: '#1e3a8a', /* Azul marino escolar venezolano */
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                        patriotico: {
+                            amarillo: '#facc15',
+                            azul: '#1d4ed8',
+                            rojo: '#ef4444'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Ajustes adicionales para mejorar el scroll y suavidad de animaciones */
+        .slide-fade {
+            transition: opacity 1s ease-in-out;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans min-h-screen pb-24 relative selection:bg-institucional-600 selection:text-white">
+
+    <!-- CINTA DE LA BANDERA NACIONAL (TOQUE DETALLE PATRIÓTICO) -->
+    <div class="w-full h-1.5 flex">
+        <div class="h-full w-1/3 bg-[#fcd116]"></div>
+        <div class="h-full w-1/3 bg-[#0038a8]"></div>
+        <div class="h-full w-1/3 bg-[#ce1126]"></div>
+    </div>
+
+    <!-- SECCIÓN 1: BIENVENIDA & HERO CAROUSEL -->
+    <header id="inicio" class="relative h-[90vh] flex items-center justify-center overflow-hidden bg-slate-900 text-white">
+        <!-- Carrusel de imágenes de fondo -->
+        <div class="absolute inset-0 z-0">
+            <!-- Imagen 1 -->
+            <div id="slide-1" class="absolute inset-0 bg-cover bg-center bg-no-repeat slide-fade opacity-100" 
+                 style="background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&q=80&w=1200');">
+            </div>
+            <!-- Imagen 2 -->
+            <div id="slide-2" class="absolute inset-0 bg-cover bg-center bg-no-repeat slide-fade opacity-0" 
+                 style="background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?auto=format&fit=crop&q=80&w=1200');">
+            </div>
+            <!-- Imagen 3 -->
+            <div id="slide-3" class="absolute inset-0 bg-cover bg-center bg-no-repeat slide-fade opacity-0" 
+                 style="background-image: linear-gradient(rgba(15, 23, 42, 0.75), rgba(15, 23, 42, 0.75)), url('https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&q=80&w=1200');">
+            </div>
+        </div>
+
+        <!-- Contenido del Mensaje de Bienvenida -->
+        <div class="relative z-10 text-center px-4 max-w-4xl mx-auto flex flex-col items-center">
+            
+            <!-- ESCUDO OFICIAL DE LA INSTITUCIÓN (ACTUALIZADO CON LINK DE IMGUR) -->
+            <div class="mb-6 transform hover:scale-105 transition-transform duration-300">
+                <img src="https://i.imgur.com/UOTVe3s.jpeg" alt="Escudo Oficial de la U.E.N. Simón Bolívar" class="w-24 h-24 md:w-28 md:h-28 rounded-full border-4 border-amber-400 shadow-2xl object-cover bg-white">
+            </div>
+
+            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-institucional-600/50 text-sky-200 border border-sky-400/20 mb-4 backdrop-blur-sm">
+                <i class="fa-solid fa-graduation-cap"></i> República Bolivariana de Venezuela
+            </span>
+            <h1 class="text-3xl md:text-5xl lg:text-6xl font-extrabold tracking-tight mb-4 drop-shadow-md text-white uppercase leading-tight">
+                BIENVENIDO A NUESTRO PORTAL WEB
+            </h1>
+            <p class="text-base md:text-lg text-slate-300 font-light mb-8 max-w-2xl mx-auto">
+                U.E.N. “SIMÓN BOLÍVAR” • Descubre nuestra institución, historia, objetivos y el orgullo de formar la juventud patria.
+            </p>
+            <div class="flex flex-wrap justify-center gap-4">
+                <a href="#historia" class="px-6 py-3 bg-institucional-600 hover:bg-institucional-700 text-white rounded-lg font-medium shadow-lg transition-all duration-300 flex items-center gap-2 transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-book-open"></i> Conocer Reseña
+                </a>
+                <a href="#mision-vision" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white rounded-lg font-medium backdrop-blur-sm transition-all duration-300 flex items-center gap-2 border border-white/20 transform hover:-translate-y-0.5">
+                    <i class="fa-solid fa-bullseye"></i> Misión y Visión
+                </a>
+            </div>
+        </div>
+
+        <!-- Decoración curva inferior -->
+        <div class="absolute bottom-0 left-0 right-0 h-16 bg-slate-50" style="clip-path: ellipse(60% 100% at 50% 100%);"></div>
+    </header>
+
+    <!-- SECCIÓN 2: UBICACIÓN Y ESTADÍSTICAS -->
+    <section id="estadisticas" class="py-12 px-4 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <!-- Ubicación e Información de Contacto Directo -->
+            <div class="lg:col-span-1 bg-white p-6 rounded-2xl shadow-md border border-slate-100 flex flex-col justify-between">
+                <div>
+                    <div class="text-institucional-600 text-3xl mb-4">
+                        <i class="fa-solid fa-map-location-dot"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-slate-900 mb-2">Ubicación de la Sede</h3>
+                    <p class="text-slate-600 text-sm mb-4 leading-relaxed">
+                        Av. Las Industrias, I Etapa, Residencias Palo Negro. Municipio Libertador, Estado Aragua.
+                    </p>
+                </div>
+                <div class="border-t border-slate-100 pt-4 mt-4">
+                    <span class="text-xs font-semibold text-slate-400 uppercase tracking-wider block mb-2">Estatus Actual</span>
+                    <div class="flex items-center gap-2 text-emerald-600 bg-emerald-50 px-3 py-2 rounded-lg text-sm font-medium w-fit">
+                        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        Operativa y Activa
+                    </div>
+                </div>
+            </div>
+
+            <!-- Estadística 1: Estudiantes Matriculados -->
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-center hover:shadow-lg transition-shadow">
+                <div class="w-14 h-14 bg-blue-50 text-institucional-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-users text-2xl"></i>
+                </div>
+                <h4 class="text-slate-500 text-sm font-medium uppercase tracking-wider mb-1">Matrícula Escolar</h4>
+                <div class="text-4xl md:text-5xl font-black text-slate-900 my-2 tracking-tight">
+                    <span id="counter-estudiantes" class="transition-all duration-1000">0</span>+
+                </div>
+                <p class="text-slate-500 text-sm">Adolescentes formándose para el futuro socioeconómico y cultural de la patria.</p>
+            </div>
+
+            <!-- Estadística 2: Promoción y Logros -->
+            <div class="bg-white p-6 rounded-2xl shadow-md border border-slate-100 text-center hover:shadow-lg transition-shadow">
+                <div class="w-14 h-14 bg-amber-50 text-amber-600 rounded-full flex items-center justify-center mx-auto mb-4">
+                    <i class="fa-solid fa-trophy text-2xl"></i>
+                </div>
+                <h4 class="text-slate-500 text-sm font-medium uppercase tracking-wider mb-1">Años de Logros</h4>
+                <div class="text-4xl md:text-5xl font-black text-slate-900 my-2 tracking-tight">
+                    Desde el <span class="text-institucional-600">2000</span>
+                </div>
+                <p class="text-slate-500 text-sm">Formando ininterrumpidamente desde su fundación por la Prof. Maritza de Cheremos.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN DE RESEÑA HISTÓRICA -->
+    <section id="historia" class="py-16 bg-white border-y border-slate-100">
+        <div class="max-w-4xl mx-auto px-4">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-institucional-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full">Nuestra Memoria</span>
+                <h2 class="text-3xl md:text-4xl font-extrabold text-slate-900 mt-2">Reseña Histórica</h2>
+                <div class="w-16 h-1 bg-institucional-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Mensaje Histórico / Cronología -->
+            <div class="relative border-l-2 border-slate-200 ml-4 md:ml-6 pl-6 md:pl-10 space-y-10">
+                
+                <!-- Hito 1 -->
+                <div class="relative">
+                    <div class="absolute -left-[35px] md:-left-[51px] top-1.5 w-6 h-6 rounded-full bg-institucional-600 border-4 border-white shadow-sm flex items-center justify-center"></div>
+                    <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">Julio de 2000</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-2">Nacimiento del Plantel</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mt-1">
+                        La U.E.N. “SIMÓN BOLÍVAR” nace por iniciativa de la <strong>Profa. Maritza Villanueva de Cheremos</strong>, debido al incremento de la población escolar en el Municipio. Se escoge el nombre del Libertador como epónimo, por ser modelo de entrega y libertad para toda la patria y América Latina.
+                    </p>
+                </div>
+
+                <!-- Hito 2 -->
+                <div class="relative">
+                    <div class="absolute -left-[35px] md:-left-[51px] top-1.5 w-6 h-6 rounded-full bg-indigo-500 border-4 border-white shadow-sm flex items-center justify-center"></div>
+                    <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">2000 - Septiembre 2006</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-2">Gestión de la Profa. Hircy Martínez</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mt-1">
+                        Sustituye en el cargo a la fundadora, convirtiéndose en el motor impulsor de excelentes e importantes proyectos que proyectaron al plantel en el Municipio Libertador. Por no tener sede propia, en este periodo la institución funcionó prestada en los espacios de la <strong>U.E.P. “Andrés Bello”</strong>.
+                    </p>
+                </div>
+
+                <!-- Hito 3 -->
+                <div class="relative">
+                    <div class="absolute -left-[35px] md:-left-[51px] top-1.5 w-6 h-6 rounded-full bg-cyan-500 border-4 border-white shadow-sm flex items-center justify-center"></div>
+                    <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">Periodo 2006 - 2007</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-2">Traslado a La Pica</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mt-1">
+                        La institución pasa a ocupar un espacio acondicionado de manera provisional por la Alcaldía del Municipio Libertador en el sector La Pica.
+                    </p>
+                </div>
+
+                <!-- Hito 4 -->
+                <div class="relative">
+                    <div class="absolute -left-[35px] md:-left-[51px] top-1.5 w-6 h-6 rounded-full bg-amber-500 border-4 border-white shadow-sm flex items-center justify-center"></div>
+                    <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">Septiembre de 2009</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-2">Llegada a la Sede Propia</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mt-1">
+                        Comienza a funcionar en su sede actual en la <strong>Av. Las Industrias, I Etapa, Residencias Palo Negro</strong>. A pesar de las carencias físicas y de dotación, la comunidad educativa se mantiene de pie con amor y resiliencia por el aprendizaje de los alumnos.
+                    </p>
+                </div>
+
+                <!-- Hito 5 -->
+                <div class="relative">
+                    <div class="absolute -left-[35px] md:-left-[51px] top-1.5 w-6 h-6 rounded-full bg-emerald-500 border-4 border-white shadow-sm flex items-center justify-center"></div>
+                    <span class="text-xs font-bold px-2.5 py-1 bg-slate-100 text-slate-700 rounded-md">Diciembre de 2012</span>
+                    <h3 class="text-lg font-bold text-slate-900 mt-2">Fundación de la Banda Show</h3>
+                    <p class="text-slate-600 text-sm leading-relaxed mt-1">
+                        Nace la emblemática agrupación institucional <strong>“Banda Show Ritmo Simoniano”</strong>, creada por iniciativa del Profesor César Sánchez, convirtiéndose en el orgullo musical del liceo y del municipio.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 3: BOTONES DIRECTOS (Navegación Interactiva) -->
+    <section id="botones-navegacion" class="py-12 bg-slate-50 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-8">
+                <h3 class="text-2xl font-bold text-slate-900">Secciones Institucionales</h3>
+                <p class="text-slate-500 text-sm mt-1">Acceso rápido a las bases filosóficas de nuestra institución</p>
+            </div>
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <a href="#mision-vision" class="flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-sm border border-slate-100 hover:border-institucional-600 hover:shadow-md transition-all text-center group">
+                    <div class="w-12 h-12 rounded-full bg-blue-50 text-institucional-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-flag text-xl"></i>
+                    </div>
+                    <span class="font-bold text-slate-800 text-sm">Presentación Misión</span>
+                </a>
+                <a href="#filosofia" class="flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-sm border border-slate-100 hover:border-institucional-600 hover:shadow-md transition-all text-center group">
+                    <div class="w-12 h-12 rounded-full bg-purple-50 text-purple-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-brain text-xl"></i>
+                    </div>
+                    <span class="font-bold text-slate-800 text-sm">Filosofía Educativa</span>
+                </a>
+                <a href="#objetivos" class="flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-sm border border-slate-100 hover:border-institucional-600 hover:shadow-md transition-all text-center group">
+                    <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-bullseye text-xl"></i>
+                    </div>
+                    <span class="font-bold text-slate-800 text-sm">Objetivos</span>
+                </a>
+                <a href="#noticias" class="flex flex-col items-center justify-center p-6 bg-white rounded-xl shadow-sm border border-slate-100 hover:border-institucional-600 hover:shadow-md transition-all text-center group">
+                    <div class="w-12 h-12 rounded-full bg-amber-50 text-amber-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+                        <i class="fa-solid fa-newspaper text-xl"></i>
+                    </div>
+                    <span class="font-bold text-slate-800 text-sm">Noticias / Eventos</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN FILOSÓFICA: MISIÓN Y VISIÓN -->
+    <section id="mision-vision" class="py-16 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Tarjeta Misión -->
+                <div class="bg-gradient-to-br from-slate-50 to-slate-100 p-8 rounded-2xl border border-slate-200 relative overflow-hidden group hover:shadow-lg transition-all">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-institucional-600/5 rounded-full"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-institucional-600 text-white rounded-xl flex items-center justify-center text-xl shadow-md">
+                            <i class="fa-solid fa-rocket"></i>
+                        </div>
+                        <h2 class="text-2xl font-black text-slate-900 tracking-tight">MISIÓN</h2>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        La unidad educativa nacional “Simón Bolívar” se centra en la formación de adolescentes capaces de comprender su contexto socioeconómico y cultural como el desarrollo integral del nuevo ser social, crítico, reflexivo, humanista y ambientalista, centrado en la memoria histórica con el fin de favorecer al individuo como persona dentro de su realidad local, nacional y latinoamericana con pertinencia mundial.
+                    </p>
+                </div>
+
+                <!-- Tarjeta Visión -->
+                <div class="bg-gradient-to-br from-slate-50 to-slate-100 p-8 rounded-2xl border border-slate-200 relative overflow-hidden group hover:shadow-lg transition-all">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-amber-500/5 rounded-full"></div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-12 h-12 bg-amber-500 text-white rounded-xl flex items-center justify-center text-xl shadow-md">
+                            <i class="fa-solid fa-eye"></i>
+                        </div>
+                        <h2 class="text-2xl font-black text-slate-900 tracking-tight">VISIÓN</h2>
+                    </div>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        Buscar la participación y organización del republicano(a) para el fortalecimiento y producción de conocimientos integrados sobre la construcción de una ideología inmersa en valores sociales, morales, cívicos y revolucionarios que surge como modelo participativo para el estado donde el sistema educativo debe ir encaminado hacia la misma tendencia con el propósito de impulsar una educación para la vida.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FILOSOFÍA INSTITUCIONAL -->
+    <section id="filosofia" class="py-16 bg-gradient-to-r from-institucional-900 to-slate-900 text-white px-4 relative">
+        <div class="max-w-4xl mx-auto text-center relative z-10">
+            <div class="text-amber-400 text-4xl mb-4">
+                <i class="fa-solid fa-quote-left"></i>
+            </div>
+            <h3 class="text-3xl font-extrabold mb-6">Filosofía de la Institución</h3>
+            <p class="text-slate-200 leading-relaxed text-base md:text-lg text-justify md:text-center mb-6">
+                "La educación se concibe como un proceso integrado al desarrollo económico y social. En este enfoque la escuela debe fortalecerse como espacio que propicie la participación protagónica junto a la familia y a la comunidad, a través de una corresponsabilidad bien atendida..."
+            </p>
+            <p class="text-slate-300 leading-relaxed text-sm text-justify md:text-center">
+                En la U.E.N “Simón Bolívar” se formara el nuevo republicano y la nueva republicana para valorarse a sí mismo; así como a su comunidad, considering el trabajo como compromiso social, desarrollo integral, bien común y con sentido de corresponsabilidad en el marco del ideario bolivariano.
+            </p>
+        </div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_center,_var(--tw-gradient-stops))] from-blue-900/40 via-transparent to-transparent z-0"></div>
+    </section>
+
+    <!-- OBJETIVOS (General y Específicos) -->
+    <section id="objetivos" class="py-16 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-institucional-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full">Metas y Propósitos</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Objetivos Educacionales</h2>
+                <div class="w-16 h-1 bg-institucional-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Objetivo General (Ocupa 1/3) -->
+                <div class="lg:col-span-1 bg-slate-50 p-6 rounded-2xl border border-slate-200">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider">Propósito Central</span>
+                    <h3 class="text-xl font-bold text-slate-900 mt-1 mb-4 flex items-center gap-2">
+                        <i class="fa-solid fa-compass text-institucional-600"></i> Objetivo General
+                    </h3>
+                    <p class="text-slate-600 text-sm leading-relaxed text-justify">
+                        Desarrollar una acción educacional integral, constituyendo experiencias significativas vinculados a la realidad, facilitando la transferencia de conocimientos, habilidades y destrezas a situaciones de la vida cotidiana, de manera que los logros obtenidos por los educados son el resultado de lo que ellos pueden hacer por sí mismos.
+                    </p>
+                </div>
+
+                <!-- Objetivos Específicos (Ocupa 2/3) -->
+                <div class="lg:col-span-2 space-y-4">
+                    <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block">Metas Específicas</span>
+                    
+                    <!-- Específico 1 -->
+                    <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 text-institucional-600 flex items-center justify-center flex-shrink-0">
+                            <span class="font-bold text-sm">1</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Formación Integral de 12 a 18 años</h4>
+                            <p class="text-slate-600 text-xs leading-relaxed">
+                                Centrar la acción y atención en adolescentes, logrando una formación integral cónsona con los principios de la República Bolivariana de Venezuela para permitirles su incorporación al proceso productivo y su orientación a estudios superiores.
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Específico 2 -->
+                    <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 text-institucional-600 flex items-center justify-center flex-shrink-0">
+                            <span class="font-bold text-sm">2</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Desarrollo de Destrezas de Primer Nivel</h4>
+                            <p class="text-slate-600 text-xs leading-relaxed">
+                                Complementar la formación mediante destrezas científicas, técnicas y artísticas para el ejercicio de funciones útiles enmarcadas dentro de los proyectos de aprendizaje del Proyecto Educativo Integral Comunitario (PEIC).
+                            </p>
+                        </div>
+                    </div>
+
+                    <!-- Específico 3 -->
+                    <div class="flex gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200">
+                        <div class="w-10 h-10 rounded-full bg-blue-50 text-institucional-600 flex items-center justify-center flex-shrink-0">
+                            <span class="font-bold text-sm">3</span>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-slate-900 text-sm mb-1">Desarrollo Endógeno en Segundo Nivel</h4>
+                            <p class="text-slate-600 text-xs leading-relaxed">
+                                Ofrecer oportunidades que definan su campo de estudio y trabajo productivo, incorporándolos a proyectos de desarrollo endógeno local, nacional y latinoamericano para la transformación socio-ambiental de su entorno comunitario.
+                            </p>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 4: FRASE DE SIMÓN BOLÍVAR -->
+    <section id="frase-bolivar" class="py-12 bg-slate-50 px-4 text-center">
+        <div class="max-w-3xl mx-auto border-l-4 border-amber-400 pl-6 my-4">
+            <h3 class="text-xs font-bold text-slate-400 uppercase tracking-widest mb-2">Mensaje de Nuestro Libertador</h3>
+            <p class="text-xl md:text-2xl italic font-serif text-slate-700 leading-relaxed">
+                "Moral y luces son nuestras primeras necesidades."
+            </p>
+            <span class="block mt-3 text-sm font-bold text-slate-500">— Simón Bolívar</span>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 5: NOTICIAS (MODIFICACIÓN: ETIQUETAS DE EJEMPLO / DEMOSTRACIÓN) -->
+    <section id="noticias" class="py-16 px-4 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-institucional-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full">Actualidad Escolar</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Noticias y Eventos</h2>
+                <div class="w-16 h-1 bg-institucional-600 mx-auto mt-4 rounded-full"></div>
+                
+                <!-- ALERTA DE DEMOSTRACIÓN DE EJEMPLO -->
+                <div class="mt-4 inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-amber-50 text-amber-800 text-xs font-medium border border-amber-200 shadow-sm max-w-2xl mx-auto">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-500 text-sm"></i>
+                    <span><strong>Nota de Maqueta:</strong> Esta sección muestra noticias de demostración. Son ejemplos visuales de la información real que se puede publicar aquí en el sitio definitivo.</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Tarjeta de Noticia 1 (Ejemplo) -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-md transition-all flex flex-col justify-between relative">
+                    <!-- Sello de demostración -->
+                    <div class="absolute top-3 right-3 z-10 bg-amber-500/90 backdrop-blur-sm text-white font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">
+                        <i class="fa-solid fa-vial mr-1"></i> Demostración
+                    </div>
+                    <div>
+                        <div class="h-48 bg-slate-200 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1544717305-2782549b5136?auto=format&fit=crop&q=80&w=600');"></div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-institucional-600 uppercase">Actividades</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Inicio de Proyectos de Aprendizaje</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Los estudiantes inician sus actividades del tercer lapso integrándose activamente a los proyectos de desarrollo endógeno de este año escolar.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
+                        <span>Mayo 2026</span>
+                        <button onclick="toggleModal('modal-info-noticia')" class="font-medium text-institucional-600 hover:underline">Ver Ejemplo <i class="fa-solid fa-chevron-right ml-0.5"></i></button>
+                    </div>
+                </article>
+
+                <!-- Tarjeta de Noticia 2 (Ejemplo) -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-md transition-all flex flex-col justify-between relative">
+                    <!-- Sello de demostración -->
+                    <div class="absolute top-3 right-3 z-10 bg-amber-500/90 backdrop-blur-sm text-white font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">
+                        <i class="fa-solid fa-vial mr-1"></i> Demostración
+                    </div>
+                    <div>
+                        <div class="h-48 bg-slate-200 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1511671782779-c97d3d27a1d4?auto=format&fit=crop&q=80&w=600');"></div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-amber-600 uppercase">Cultura</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Ensayos de la "Banda Show Ritmo Simoniano"</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Nuestra emblemática banda afina detalles para sus próximas presentaciones municipales, manteniendo vivo el ritmo desde el 2012.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
+                        <span>Mayo 2026</span>
+                        <button onclick="toggleModal('modal-info-noticia')" class="font-medium text-institucional-600 hover:underline">Ver Ejemplo <i class="fa-solid fa-chevron-right ml-0.5"></i></button>
+                    </div>
+                </article>
+
+                <!-- Tarjeta de Noticia 3 (Ejemplo) -->
+                <article class="bg-white rounded-2xl overflow-hidden border border-slate-200 hover:shadow-md transition-all flex flex-col justify-between relative">
+                    <!-- Sello de demostración -->
+                    <div class="absolute top-3 right-3 z-10 bg-amber-500/90 backdrop-blur-sm text-white font-extrabold text-[10px] uppercase tracking-wider px-2.5 py-1 rounded-md shadow-sm">
+                        <i class="fa-solid fa-vial mr-1"></i> Demostración
+                    </div>
+                    <div>
+                        <div class="h-48 bg-slate-200 bg-cover bg-center" style="background-image: url('https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&q=80&w=600');"></div>
+                        <div class="p-6">
+                            <span class="text-xs font-bold text-emerald-600 uppercase">Tecnología</span>
+                            <h3 class="text-lg font-bold text-slate-900 mt-1 mb-2">Proyecto de Aula en Desarrollo</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Grupos de 5to año inician su defensa de proyectos técnicos usando tecnologías de maquetación y diseño moderno web.
+                            </p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 border-t border-slate-100 flex justify-between items-center text-xs text-slate-400">
+                        <span>Mayo 2026</span>
+                        <button onclick="toggleModal('modal-info-noticia')" class="font-medium text-institucional-600 hover:underline">Ver Ejemplo <i class="fa-solid fa-chevron-right ml-0.5"></i></button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 6: PROGRAMAS ESPECIALES -->
+    <section id="programas" class="py-16 bg-slate-50 px-4">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-12">
+                <span class="text-xs font-bold text-institucional-600 uppercase tracking-widest bg-blue-50 px-3 py-1 rounded-full">Educación Diferenciada</span>
+                <h2 class="text-3xl font-extrabold text-slate-900 mt-2">Programas Especiales</h2>
+                <div class="w-16 h-1 bg-institucional-600 mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Programa 1 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex gap-4 items-start">
+                    <div class="w-12 h-12 bg-blue-50 text-institucional-600 rounded-xl flex items-center justify-center flex-shrink-0 text-xl">
+                        <i class="fa-solid fa-seedling"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Desarrollo Endógeno</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">
+                            Formación integral que parte de la realidad comunitaria de los jóvenes para incentivar la economía local.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Programa 2 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex gap-4 items-start">
+                    <div class="w-12 h-12 bg-amber-50 text-amber-600 rounded-xl flex items-center justify-center flex-shrink-0 text-xl">
+                        <i class="fa-solid fa-drum"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Banda Show Ritmo Simoniano</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">
+                            Fomento artístico y musical para toda la matrícula de estudiantes desde diciembre del 2012.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Programa 3 -->
+                <div class="bg-white p-6 rounded-2xl border border-slate-200 flex gap-4 items-start">
+                    <div class="w-12 h-12 bg-emerald-50 text-emerald-600 rounded-xl flex items-center justify-center flex-shrink-0 text-xl">
+                        <i class="fa-solid fa-vial"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-slate-900 mb-1">Ciencias y Tecnología</h3>
+                        <p class="text-slate-500 text-xs leading-relaxed">
+                            Desarrollo de capacidades investigativas y científicas enfocadas en proyectos de aprendizaje prácticos.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 7: TRAMITES E INFORMACIÓN (INSCRIPCIONES INFORMATIVAS Y DONACIONES) -->
+    <section id="tramites" class="py-16 bg-white px-4">
+        <div class="max-w-5xl mx-auto bg-gradient-to-br from-institucional-900 to-indigo-950 rounded-3xl text-white p-8 md:p-12 shadow-xl relative overflow-hidden">
+            <div class="absolute right-0 bottom-0 translate-x-12 translate-y-12 opacity-10 text-9xl">
+                <i class="fa-solid fa-school"></i>
+            </div>
+            
+            <div class="relative z-10 text-center md:text-left md:flex justify-between items-center gap-8">
+                <div class="max-w-2xl mb-6 md:mb-0">
+                    <h2 class="text-3xl font-extrabold mb-4">Información de Inscripciones & Apoyo</h2>
+                    <p class="text-slate-300 text-sm leading-relaxed">
+                        Conoce los requisitos indispensables, el cronograma y los pasos presenciales para la inscripción de estudiantes en nuestro liceo, o entérate de cómo colaborar a través de aportes para mejorar la infraestructura de nuestra sede en Palo Negro.
+                    </p>
+                </div>
+                <!-- BOTONES CON MÁXIMO CONTRASTE (Letra negra/oscura en botón blanco) -->
+                <div class="flex flex-col gap-3 flex-shrink-0 w-full md:w-auto">
+                    <button onclick="toggleModal('modal-inscripcion')" class="px-6 py-3 bg-white text-slate-950 font-extrabold rounded-xl text-sm shadow hover:bg-slate-100 transition-colors flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-circle-info text-institucional-600"></i> Ver Requisitos de Inscripción
+                    </button>
+                    <button onclick="toggleModal('modal-donacion')" class="px-6 py-3 bg-white/10 hover:bg-white/20 text-white font-bold rounded-xl text-sm border border-white/20 transition-all flex items-center justify-center gap-2">
+                        <i class="fa-solid fa-hand-holding-heart text-amber-400"></i> Donaciones y Colaboraciones
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECCIÓN 8: FOOTER Y REDES -->
+    <footer id="contacto" class="bg-slate-950 text-slate-400 py-12 px-4 border-t border-slate-900">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+            <!-- Columna 1 -->
+            <div>
+                <!-- INTEGRACIÓN DEL ESCUDO EN EL PIE DE PÁGINA (CON ENLACE WEB DIRECTO ACTUALIZADO) -->
+                <h3 class="text-white font-bold text-lg mb-4 flex items-center gap-2.5">
+                    <img src="https://i.imgur.com/UOTVe3s.jpeg" alt="Escudo" class="w-8 h-8 rounded-full object-cover">
+                    <span>U.E.N. “SIMÓN BOLÍVAR”</span>
+                </h3>
+                <p class="text-sm leading-relaxed mb-4">
+                    Formando jóvenes autónomos, comprometidos con el trabajo de corresponsabilidad social e inspirados en el ideal de nuestro Libertador.
+                </p>
+                <div class="flex gap-3 text-lg">
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-facebook"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-instagram"></i></a>
+                    <a href="#" class="hover:text-white transition-colors"><i class="fa-brands fa-twitter"></i></a>
+                </div>
+            </div>
+
+            <!-- Columna 2 -->
+            <div>
+                <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Enlaces Útiles</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#inicio" class="hover:text-white transition-colors">Inicio / Bienvenida</a></li>
+                    <li><a href="#historia" class="hover:text-white transition-colors">Reseña Histórica</a></li>
+                    <li><a href="#mision-vision" class="hover:text-white transition-colors">Misión y Visión</a></li>
+                    <li><a href="#filosofia" class="hover:text-white transition-colors">Filosofía</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 3 -->
+            <div>
+                <h4 class="text-white font-semibold text-sm uppercase tracking-wider mb-4">Políticas e Información</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Normativa Interna Escolar</a></li>
+                    <li><button onclick="toggleModal('modal-privacidad')" class="hover:text-white text-left transition-colors">Políticas de Privacidad</button></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Dirección de Zona Educativa</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto border-t border-slate-900 mt-8 pt-8 text-center text-xs text-slate-500">
+            &copy; 2026 U.E.N. “SIMÓN BOLÍVAR” • Proyecto Académico de Grado • Todos los derechos reservados.
+        </div>
+    </footer>
+
+    <!-- MENÚ / TIRA FLOTANTE INFERIOR DE NAVEGACIÓN -->
+    <nav class="fixed bottom-4 left-4 right-4 md:left-1/2 md:right-auto md:-translate-x-1/2 md:w-[600px] bg-slate-900/90 backdrop-blur-md text-white py-3 px-5 rounded-2xl shadow-2xl border border-white/10 z-50 flex justify-between items-center">
+        <!-- INTEGRACIÓN DE ESCUDO EN EL MENÚ DE LA TIRA - ENLACE WEB DIRECTO ACTUALIZADO -->
+        <a href="#inicio" class="flex items-center gap-2.5 hover:opacity-85 transition-opacity">
+            <img src="https://i.imgur.com/UOTVe3s.jpeg" alt="Logo" class="w-8 h-8 rounded-full object-cover border border-white/20 shadow-sm bg-white">
+            <span class="text-xs font-bold tracking-tight hidden sm:block">U.E.N. Simón Bolívar</span>
+        </a>
+
+        <!-- Botones de Acción (Lado Derecho / Centro) -->
+        <div class="flex items-center gap-4">
+            <a href="#botones-navegacion" class="text-xs font-semibold px-3 py-1.5 bg-white/10 rounded-lg hover:bg-white/20 transition-all text-white flex items-center gap-1">
+                <i class="fa-solid fa-bars text-amber-400"></i> Menú
+            </a>
+            <button onclick="toggleModal('modal-busqueda')" class="text-xs font-semibold px-3 py-1.5 bg-white/10 rounded-lg hover:bg-white/20 transition-all text-white flex items-center gap-1">
+                <i class="fa-solid fa-magnifying-glass text-sky-400"></i> Buscar
+            </button>
+        </div>
+    </nav>
+
+
+    <!-- MODALES / INTERFACES EMERGENTES -->
+    
+    <!-- Modal Búsqueda -->
+    <div id="modal-busqueda" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl relative">
+            <button onclick="toggleModal('modal-busqueda')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-lg font-bold text-slate-900 mb-4"><i class="fa-solid fa-magnifying-glass text-institucional-600 mr-2"></i>Buscar en el Portal</h3>
+            <input type="text" id="search-input" placeholder="Escribe tu búsqueda (Ej: Historia)..." class="w-full px-4 py-3 rounded-lg border border-slate-300 focus:outline-none focus:ring-2 focus:ring-institucional-600 text-sm mb-4">
+            <button onclick="handleSearch()" class="w-full py-2 bg-institucional-600 hover:bg-institucional-700 text-white rounded-lg font-bold text-sm transition-colors">
+                Buscar Ahora
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Inscripción (INFORMACIÓN DE TRÁMITES Y REQUISITOS PRESENCIALES CON TEXTO NEGRO SÚPER LEGIBLE) -->
+    <div id="modal-inscripcion" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-lg w-full shadow-2xl relative max-h-[90vh] overflow-y-auto text-slate-950">
+            <button onclick="toggleModal('modal-inscripcion')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            
+            <div class="flex items-center gap-3 border-b border-slate-100 pb-3 mb-4">
+                <div class="w-12 h-12 bg-blue-50 text-institucional-600 rounded-xl flex items-center justify-center text-xl">
+                    <i class="fa-solid fa-circle-info"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold text-slate-950">Información sobre Inscripciones</h3>
+                    <p class="text-slate-500 text-xs">Proceso presencial para el Año Escolar Vigente</p>
+                </div>
+            </div>
+
+            <div class="space-y-4 text-sm leading-relaxed text-justify">
+                <p class="text-slate-950 font-medium">
+                    Las inscripciones en la <strong>U.E.N. “Simón Bolívar”</strong> se llevan a cabo de manera estrictamente <strong>presencial</strong> en la sede del plantel (Palo Negro, Estado Aragua) bajo las directrices de la Zona Educativa del estado.
+                </p>
+
+                <div class="bg-amber-50 border border-amber-200 p-4 rounded-xl text-xs text-slate-950">
+                    <h4 class="font-extrabold flex items-center gap-1.5 mb-1 text-amber-900">
+                        <i class="fa-solid fa-calendar-check text-amber-600"></i> Horarios de Atención Presencial
+                    </h4>
+                    Lunes a Viernes de <strong class="text-black">8:00 AM a 11:30 AM</strong> en la oficina de Control de Estudio del plantel.
+                </div>
+
+                <div>
+                    <h4 class="font-extrabold text-slate-950 text-sm mb-2 flex items-center gap-1.5">
+                        <i class="fa-solid fa-folder-open text-blue-600"></i> Requisitos Obligatorios (Original y Copia)
+                    </h4>
+                    <!-- LISTA DE REQUISITOS CON COLOR DE LETRA NEGRO / GRIS OSCURO MÁXIMO CONTRASTE -->
+                    <ul class="space-y-1.5 text-xs text-slate-950 font-semibold pl-5 list-disc">
+                        <li>Partida de nacimiento del estudiante (sin tachaduras ni enmiendas).</li>
+                        <li>Cédula de identidad laminada del estudiante y del representante legal.</li>
+                        <li>Boleta de promoción o notas certificadas de los años anteriores de bachillerato.</li>
+                        <li>Dos (2) fotos de frente del alumno tamaño carnet (recientes).</li>
+                        <li>Una (1) foto tamaño carnet del representante.</li>
+                        <li>Carpeta marrón tamaño oficio con su respectivo gancho.</li>
+                    </ul>
+                </div>
+
+                <div class="border-t border-slate-100 pt-3 text-xs text-slate-500">
+                    <p class="italic text-center">"La educación es el camino a la libertad." — El epónimo de nuestra casa de estudios.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Donación -->
+    <div id="modal-donacion" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl relative">
+            <button onclick="toggleModal('modal-donacion')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-lg font-bold text-slate-900 mb-2"><i class="fa-solid fa-hand-holding-heart text-amber-500 mr-2"></i>Apoya a nuestra Sede</h3>
+            <p class="text-slate-600 text-xs leading-relaxed mb-4">
+                La U.E.N. “Simón Bolívar” opera en su sede de Palo Negro con gran esfuerzo colectivo. Puedes colaborar donando materiales de limpieza, pintura, material escolar o aportes voluntarios coordinados con la dirección escolar.
+            </p>
+            <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 text-xs text-amber-800 mb-4">
+                <p class="font-bold mb-1"><i class="fa-solid fa-circle-info"></i> Información de Contacto Directo</p>
+                Consulte directamente en las oficinas de dirección del plantel o escriba a nuestro Comité de Representantes.
+            </div>
+            <button onclick="toggleModal('modal-donacion')" class="w-full py-2 bg-slate-800 hover:bg-slate-950 text-white rounded-lg font-bold text-sm transition-colors">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+    <!-- Modal Privacidad -->
+    <div id="modal-privacidad" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl relative">
+            <button onclick="toggleModal('modal-privacidad')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-lg font-bold text-slate-900 mb-3">Políticas de Privacidad</h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4 text-justify">
+                Toda la información académica aquí publicada está sujeta a las leyes de protección escolar infantil de la República Bolivariana de Venezuela (LOPNNA). No compartimos información privada de los estudiantes sin previa autorización firmada.
+            </p>
+            <button onclick="toggleModal('modal-privacidad')" class="w-full bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold py-3 rounded-xl transition-colors">Aceptar</button>
+        </div>
+    </div>
+
+    <!-- Modal de Información Auxiliar para Noticias -->
+    <div id="modal-info-noticia" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl p-6 max-w-md w-full shadow-2xl relative text-slate-700">
+            <button onclick="toggleModal('modal-info-noticia')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <h3 class="text-lg font-bold text-slate-900 mb-2 flex items-center gap-2">
+                <i class="fa-solid fa-circle-info text-amber-500"></i> Ejemplo Demostrativo
+            </h3>
+            <p class="text-slate-600 text-sm leading-relaxed mb-4 text-justify">
+                Esta tarjeta de noticia y su botón de visualización corresponden a una **demostración de maqueta**. 
+            </p>
+            <p class="text-slate-500 text-xs leading-relaxed mb-4 text-justify">
+                En el sitio final de la institución, esta sección estará conectada a un panel o base de datos para que el personal docente pueda publicar noticias reales y actividades semanales del liceo de forma dinámica.
+            </p>
+            <button onclick="toggleModal('modal-info-noticia')" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-800 rounded-lg font-bold text-sm transition-colors">
+                Entendido
+            </button>
+        </div>
+    </div>
+
+
+    <!-- SCRIPTS LÓGICOS PARA EL CARRUSEL Y ANIMACIÓN DE NÚMEROS -->
+    <script>
+        // Lógica de Carrusel de Bienvenida automático
+        let currentSlide = 1;
+        const totalSlides = 3;
+
+        setInterval(() => {
+            const currentElement = document.getElementById(`slide-${currentSlide}`);
+            if (currentElement) currentElement.classList.replace('opacity-100', 'opacity-0');
+
+            currentSlide = currentSlide % totalSlides + 1;
+
+            const nextElement = document.getElementById(`slide-${currentSlide}`);
+            if (nextElement) nextElement.classList.replace('opacity-0', 'opacity-100');
+        }, 5000);
+
+        // Animación de contador de alumnos matriculados
+        function animateCounter(id, start, end, duration) {
+            let obj = document.getElementById(id);
+            if (!obj) return;
+            let current = start;
+            let range = end - start;
+            let increment = end > start ? 1 : -1;
+            let step = Math.abs(Math.floor(duration / range));
+            let timer = setInterval(() => {
+                current += increment;
+                obj.textContent = current;
+                if (current == end) {
+                    clearInterval(timer);
+                }
+            }, step);
+        }
+
+        // Ejecutar animación de contador al cargar la página
+        window.addEventListener('DOMContentLoaded', () => {
+            animateCounter('counter-estudiantes', 0, 680, 2000);
+        });
+
+        // Toggle para modales
+        function toggleModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.toggle('hidden');
+            }
+        }
+
+        // Simulación sencilla de búsqueda en el portal
+        function handleSearch() {
+            const input = document.getElementById('search-input');
+            const searchVal = input.value.trim().toLowerCase();
+            if (searchVal) {
+                if (searchVal.includes('historia') || searchVal.includes('reseña') || searchVal.includes('fundacion')) {
+                    window.location.hash = '#historia';
+                } else if (searchVal.includes('noticia') || searchVal.includes('evento')) {
+                    window.location.hash = '#noticias';
+                } else if (searchVal.includes('mision') || searchVal.includes('vision')) {
+                    window.location.hash = '#mision-vision';
+                } else if (searchVal.includes('objetivo')) {
+                    window.location.hash = '#objetivos';
+                } else if (searchVal.includes('inscrip') || searchVal.includes('requisito') || searchVal.includes('tramite')) {
+                    window.location.hash = '#tramites';
+                } else {
+                    window.location.hash = '#inicio';
+                }
+                toggleModal('modal-busqueda');
+            }
+        }
+    </script>
+</body>
+</html>
